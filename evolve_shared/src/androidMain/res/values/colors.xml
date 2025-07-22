@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#3D7DCA</color>
+    <color name="primaryVariant">#003A70</color>
+    <color name="onPrimary">#FFFFFF</color>
+
+    <color name="secondary">#B3A125</color>
+    <color name="secondaryVariant">#FFDE00</color>
+    <color name="onSecondary">#FFFFFF</color>
+
+    <color name="negative">#ED0226</color>
+    <color name="negative20">#33ED0226</color>
+
+    <color name="background">#F9FAFB</color>
+    <color name="progressBackground">#BFFFFFFF</color>
+    <color name="splashBackground">#FFFFFF</color>
+    <color name="toolbarBackground">#FFFFFF</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="grey10">#FAFAFB</color>
+    <color name="grey20">#EDECF0</color>
+    <color name="grey60">#C4C9CE</color>
+    <color name="grey100">#4E5764</color>
+    <color name="black50">#5018191A</color>
+    <color name="blue100">#001A41</color>
+
+    <color name="greenLight">#EEF9F4</color>
+    <color name="redLight">#FCF4F4</color>
+    <color name="mustardLight">#FFEED8</color>
+
+    <color name="headerText">#001A41</color>
+    <color name="statusBar">#F1F3F4</color>
+    <color name="navBar">#FFFFFF</color>
+
+    <color name="blueSoft">#CDD6E7</color>
+    <color name="redDark">#F2E2E2</color>
+    <color name="info">#FE6E00</color>
+
+</resources>

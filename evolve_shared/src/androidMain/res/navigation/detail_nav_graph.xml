@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/detail_nav_graph"
+    app:startDestination="@id/pokemonDetailFragment">
+    <fragment
+        android:id="@+id/pokemonDetailFragment"
+        android:name="multi.platform.evolve.shared.app.pokemondetail.PokemonDetailFragment"
+        android:label="PokemonDetailFragment">
+        <deepLink app:uri="@string/route_pokemon_detail" />
+    </fragment>
+    <dialog
+        android:id="@+id/deleteDialogFragment"
+        android:name="multi.platform.evolve.shared.app.deletedialog.DeleteDialogFragment"
+        android:label="DeleteDialogFragment">
+        <deepLink app:uri="@string/route_delete_dialog" />
+    </dialog>
+</navigation>

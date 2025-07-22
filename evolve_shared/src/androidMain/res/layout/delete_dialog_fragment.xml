@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tv_delete_dialog_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/delete_title"
+            style="@style/Text.Poppins.H3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_delete_dialog_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:gravity="center"
+            android:text="@string/delete_subtitle"
+            style="@style/Text.Poppins.Body1.Regular"
+            app:layout_constraintTop_toBottomOf="@id/tv_delete_dialog_title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mb_delete_dialog_cancel"
+            style="@style/MaterialOutlinedButton.Poppins.StrokePrimary.Rounded"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="24dp"
+            android:text="@string/cancel"
+            app:layout_constraintEnd_toStartOf="@id/mb_delete_dialog"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_delete_dialog_subtitle" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mb_delete_dialog"
+            style="@style/MaterialButton.Poppins.SolidPrimary.Rounded"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="24dp"
+            android:text="@string/proceed"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/mb_delete_dialog_cancel"
+            app:layout_constraintTop_toBottomOf="@id/tv_delete_dialog_subtitle" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

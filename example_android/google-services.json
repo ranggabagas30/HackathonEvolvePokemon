@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "207393742379",
+    "project_id": "evolve-pokemon",
+    "storage_bucket": "evolve-pokemon.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207393742379:android:4c4a0aefca73995f0a546e",
+        "android_client_info": {
+          "package_name": "example.pokemon.evolve.example"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn0AIoVp6wuej5ozZ9HgkpGTUSo6iaoZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207393742379:android:39a46bc22cfcea2d0a546e",
+        "android_client_info": {
+          "package_name": "example.pokemon.evolve.example.beta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn0AIoVp6wuej5ozZ9HgkpGTUSo6iaoZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207393742379:android:abd268ea311f0d530a546e",
+        "android_client_info": {
+          "package_name": "example.pokemon.evolve.example.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn0AIoVp6wuej5ozZ9HgkpGTUSo6iaoZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207393742379:android:3030de660d7bb5b10a546e",
+        "android_client_info": {
+          "package_name": "example.pokemon.evolve.example.stage"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn0AIoVp6wuej5ozZ9HgkpGTUSo6iaoZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

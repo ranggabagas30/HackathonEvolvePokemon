@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/collections"
+    app:startDestination="@id/collectionsFragment">
+    <fragment
+        android:id="@+id/collectionsFragment"
+        android:name="multi.platform.evolve.shared.app.collectionlist.CollectionListFragment"
+        android:label="CollectionListFragment">
+        <deepLink app:uri="@string/route_collections" />
+    </fragment>
+    <include app:graph="@navigation/detail_nav_graph" />
+</navigation>

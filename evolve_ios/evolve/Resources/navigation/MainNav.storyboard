@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Main Nav Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="MainNavController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Y6W-OH-hqX" customClass="MainNavController" customModule="Evolve" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="pokeball.gif" translatesAutoresizingMaskIntoConstraints="NO" id="DC3-gL-ReK" customClass="SDAnimatedImageView">
+                                <rect key="frame" x="0.0" y="252" width="414" height="300"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="300" id="Z5D-JK-JAZ"/>
+                                </constraints>
+                            </imageView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Versi 0.6.6-beta" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LIk-pq-Lvh">
+                                <rect key="frame" x="0.0" y="528" width="414" height="20.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="20.5" id="lkJ-3k-NGA"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DC3-gL-ReK" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="C3F-Pr-aUK"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="LIk-pq-Lvh" secondAttribute="trailing" id="Z2C-R9-Edk"/>
+                            <constraint firstItem="DC3-gL-ReK" firstAttribute="bottom" secondItem="LIk-pq-Lvh" secondAttribute="top" constant="24" id="ccN-mA-4OU"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="DC3-gL-ReK" secondAttribute="trailing" id="na0-qe-VIa"/>
+                            <constraint firstItem="LIk-pq-Lvh" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" multiplier="11" id="pGW-gq-XWI"/>
+                            <constraint firstItem="LIk-pq-Lvh" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="sII-BO-ICw"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="logoImage" destination="DC3-gL-ReK" id="zR8-HX-6uy"/>
+                        <outlet property="versionLabel" destination="LIk-pq-Lvh" id="7VY-2s-RX3"/>
+                        <segue destination="HWc-L1-qd4" kind="presentation" identifier="MainToOnBoardingNav" customClass="SegueFromRight" customModule="core" modalPresentationStyle="fullScreen" id="V2a-7G-yW5"/>
+                        <segue destination="0J0-HQ-wKD" kind="presentation" identifier="MainToBottomNav" customClass="SegueFromRight" customModule="core" modalPresentationStyle="fullScreen" id="6sH-1i-4It"/>
+                        <segue destination="fKK-Ga-11k" kind="presentation" identifier="MainToHomeNav" customClass="SegueFromRight" customModule="core" modalPresentationStyle="fullScreen" id="8h6-xR-Qr5"/>
+                        <segue destination="3cY-lJ-y3l" kind="presentation" identifier="MainToDetailNav" customClass="SegueFromRight" customModule="core" modalPresentationStyle="fullScreen" id="KfS-9u-gdP"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-3" y="98"/>
+        </scene>
+        <!--OnBoardingNav-->
+        <scene sceneID="uvl-2A-efj">
+            <objects>
+                <viewControllerPlaceholder storyboardName="OnBoardingNav" bundleIdentifier="example.pokemon.app" id="HWc-L1-qd4" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Q6f-xu-1I1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="797" y="-83"/>
+        </scene>
+        <!--BottomNav-->
+        <scene sceneID="pC7-7w-6Ls">
+            <objects>
+                <viewControllerPlaceholder storyboardName="BottomNav" bundleIdentifier="example.pokemon.core" id="0J0-HQ-wKD" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Spd-Cn-FbD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="778" y="98"/>
+        </scene>
+        <!--HomeNav-->
+        <scene sceneID="lyf-eJ-ioB">
+            <objects>
+                <viewControllerPlaceholder storyboardName="HomeNav" bundleIdentifier="example.pokemon.app" id="fKK-Ga-11k" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="akw-2V-qgp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="770" y="223"/>
+        </scene>
+        <!--DetailNav-->
+        <scene sceneID="BgI-e2-onf">
+            <objects>
+                <viewControllerPlaceholder storyboardName="DetailNav" bundleIdentifier="example.pokemon.app" id="3cY-lJ-y3l" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="6nf-9l-plk" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="778" y="348"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="pokeball.gif" width="800" height="600"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

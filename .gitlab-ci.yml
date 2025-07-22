@@ -1,0 +1,4 @@
+include:
+  - project: "kotlin-multiplatform-mobile/build-template"
+    ref: main
+    file: "/workflow.yml"

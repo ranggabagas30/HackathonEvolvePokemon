@@ -1,0 +1,62 @@
+[versions]
+agp = "8.2.0"
+draganddrop = "1.0.0"
+glide = "3.8.0"
+kotlin = "1.9.10"
+coroutines = "1.7.3"
+realm = "1.10.0"
+material = "1.11.0"
+navigation = "2.7.6"
+kover = "0.7.4"
+kmm-core = "1.5.1"
+ktor = "2.3.2"
+slf4j = "1.7.26"
+serialization = "1.5.1"
+datetime = "0.6.2"
+firebase = "31.0.1"
+workmanager = "2.10.1"
+gms = "4.3.13"
+crashlytics = "2.9.2"
+desugar = "2.1.5"
+
+[libraries]
+draganddrop = { module = "androidx.draganddrop:draganddrop", version.ref = "draganddrop" }
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+kmm-core = { module = "multi.platform.core:core_shared", version.ref = "kmm-core" }
+kmm-core-android = { module = "multi.platform.core:core_shared-android", version.ref = "kmm-core" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics-ktx" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging-ktx" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics-ktx" }
+realm-base = { module = "io.realm.kotlin:library-base", version.ref = "realm" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+workmanager = { module = "androidx.work:work-runtime-ktx", version.ref = "workmanager" }
+coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+ktor = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktor" }
+ktor-json = { group = "io.ktor", name = "ktor-client-json", version.ref = "ktor" }
+ktor-logging = { group = "io.ktor", name = "ktor-client-logging", version.ref = "ktor" }
+ktor-okhttp = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktor" }
+ktor-darwin = { group = "io.ktor", name = "ktor-client-darwin", version.ref = "ktor" }
+ktor-negotiation =  { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-serialization = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor" }
+slf4j = { group = "org.slf4j", name = "slf4j-simple", version.ref = "slf4j" }
+serialization = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+desugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
+
+[bundles]
+ktor = ["ktor", "ktor-json", "ktor-logging", "ktor-negotiation", "ktor-serialization", "slf4j"]
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods" }
+navigation = { id = "androidx.navigation.safeargs", version.ref = "navigation" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+gms = { id = "com.google.gms.google-services", version.ref = "gms" }
+crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlytics" }
+realm = { id = "io.realm.kotlin", version.ref = "realm" }

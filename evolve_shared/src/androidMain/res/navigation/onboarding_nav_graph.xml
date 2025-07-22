@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/onboarding"
+    app:startDestination="@+id/onBoardingFragment">
+    <fragment
+        android:id="@+id/onBoardingFragment"
+        android:name="multi.platform.evolve.shared.app.onboarding.OnBoardingFragment"
+        android:label="OnBoardingFragment" />
+    <dialog
+        android:id="@+id/chooseDialogFragment"
+        android:name="multi.platform.evolve.shared.app.choosedialog.ChooseDialogFragment"
+        android:label="ChooseDialogFragment">
+        <deepLink app:uri="@string/route_choose_dialog" />
+    </dialog>
+</navigation>

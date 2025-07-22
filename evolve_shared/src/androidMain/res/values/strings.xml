@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="love" translatable="false">Love</string>
+    <string name="share" translatable="false">Share</string>
+    <string name="promo" translatable="false">Promo</string>
+    <string name="filter" translatable="false">Filter</string>
+    <string name="min_prefix" translatable="false">- %1$s</string>
+
+    <string name="tap_to_minimize">Silahkan tap kembali untuk menutup aplikasi</string>
+    <string name="menu_explore">Jelajahi</string>
+    <string name="menu_collections">Koleksi Saya</string>
+    <string name="version">Versi</string>
+    <string name="search_hint">Cari nama pokemon</string>
+    <string name="tap_back">Tekan dimana saja untuk kembali</string>
+    <string name="not_found">Data tidak ditemukan</string>
+    <string name="see_all">Lihat semua</string>
+    <string name="empty">Tidak menemukan data</string>
+    <string name="people_unit">/orang</string>
+    <string name="something_wrong">Ups! Terjadi kendala</string>
+    <string name="proceed">Lanjutkan</string>
+    <string name="cancel">Batal</string>
+    <string name="retry">Coba lagi</string>
+
+    <string name="error_empty_field">Tidak boleh kosong</string>
+    <string name="error_min_character">Panjang karakter minimal harus %1$d</string>
+    <string name="error_phone_format">Format nomor HP tidak benar</string>
+    <string name="error_email_format">Format email tidak benar</string>
+
+    <string name="error_connection_title">Opps… koneksi terputus</string>
+    <string name="error_connection_subtitle">Coba periksa koneksi jaringan kamu dan coba lagi.</string>
+
+    <string name="on_boarding_skip" translatable="false">Skip</string>
+    <string name="on_boarding_next" translatable="false">Next</string>
+    <string name="onboarding_1_title" translatable="false">Explore Pokemon World</string>
+    <string name="onboarding_1_subtitle" translatable="false">Imagine you are Ash Ketchum, a boy from the village of Pallet who wants to become a Pokemon trainer. To become a pokemon trainer, you have to choose a pokemon to go on an adventure with.</string>
+    <string name="onboarding_2_title" translatable="false">Start Evolve Your Pokemon</string>
+    <string name="onboarding_2_subtitle" translatable="false">Each pokemon has its own base stat. One of them is weight (Kg). You have to feed your pokemon with a berry every day. For each given berry, your Pokemon\'s weight will increase according to the firmness of the berry.</string>
+
+    <string name="choose_title" translatable="false">Ready to Evolving ?</string>
+    <string name="choose_single" translatable="false">Single</string>
+    <string name="choose_multiple" translatable="false">Multiple</string>
+
+    <string name="pokemon_list_title" translatable="false">Choose Your Pokemon</string>
+    <string name="pokemon_list_description" translatable="false">You can evolve your pokemon by feeding it with the appropriate berries.</string>
+
+    <string name="pokemon_detail_title" translatable="false">Detail Pokemon</string>
+    <string name="pokemon_detail_choose" translatable="false">I Choose You</string>
+    <string name="pokemon_detail_next_evolution" translatable="false">Next Evolution</string>
+    <string name="pokemon_detail_evolve" translatable="false">Evolve</string>
+
+    <string name="delete_title" translatable="false">Delete this pokemon?</string>
+    <string name="delete_subtitle" translatable="false">All data related to this pokemon will also be deleted.</string>
+</resources>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="aAN-Wo-IYb">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="poppins_regular.otf">
+            <string>Poppins-Regular</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--Choose Your Pokemon-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="HomeNavController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Y6W-OH-hqX" customClass="HomeNavController" customModule="evolve" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="OB3-Ct-Gs4">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0q0-hT-wrO" customClass="PokemonDetailView" customModule="evolve" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="92" width="414" height="770"/>
+                            </view>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5nu-NK-yQl">
+                                <rect key="frame" x="0.0" y="92" width="414" height="770"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="l6O-MU-HkY">
+                                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You can evolve your pokemon by feeding it with the appropriate berries." lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6iM-BS-cXE">
+                                                <rect key="frame" x="24" y="0.0" width="366" height="28"/>
+                                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="12"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search name of pokemon" translatesAutoresizingMaskIntoConstraints="NO" id="pFs-Ei-FVF">
+                                                <rect key="frame" x="16" y="28" width="382" height="56"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </searchBar>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rom-ZC-7Vv">
+                                                <rect key="frame" x="0.0" y="92" width="414" height="804"/>
+                                                <subviews>
+                                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No results found" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Q5D-M8-J10">
+                                                        <rect key="frame" x="135" y="390" width="144" height="24"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="GjA-ol-Wva" customClass="PokemonAdapter" customModule="evolve" customModuleProvider="target">
+                                                        <rect key="frame" x="24" y="24" width="366" height="756"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="RKe-LT-Lwj">
+                                                            <size key="itemSize" width="128" height="128"/>
+                                                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                                        </collectionViewFlowLayout>
+                                                        <cells>
+                                                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="GenericItemView" id="Uns-zK-b1a" customClass="PokemonItemViewController" customModule="evolve" customModuleProvider="target">
+                                                                <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                                <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Kjf-me-brP">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                                                    <autoresizingMask key="autoresizingMask"/>
+                                                                </collectionViewCellContentView>
+                                                            </collectionViewCell>
+                                                        </cells>
+                                                    </collectionView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.97647058823529409" green="0.98039215686274506" blue="0.98431372549019602" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstItem="GjA-ol-Wva" firstAttribute="leading" secondItem="rom-ZC-7Vv" secondAttribute="leading" constant="24" id="3Bk-VD-cnX"/>
+                                                    <constraint firstItem="Q5D-M8-J10" firstAttribute="centerY" secondItem="rom-ZC-7Vv" secondAttribute="centerY" id="6Bt-my-j4D"/>
+                                                    <constraint firstItem="GjA-ol-Wva" firstAttribute="top" secondItem="rom-ZC-7Vv" secondAttribute="top" constant="24" id="Mo0-fQ-6LK"/>
+                                                    <constraint firstItem="Q5D-M8-J10" firstAttribute="centerX" secondItem="rom-ZC-7Vv" secondAttribute="centerX" id="XYj-c8-eav"/>
+                                                    <constraint firstAttribute="trailing" secondItem="GjA-ol-Wva" secondAttribute="trailing" constant="24" id="nkK-Dv-ZSF"/>
+                                                    <constraint firstAttribute="bottom" secondItem="GjA-ol-Wva" secondAttribute="bottom" constant="24" id="xXh-er-7gu"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="pFs-Ei-FVF" secondAttribute="trailing" constant="16" id="2RV-gP-oev"/>
+                                            <constraint firstItem="pFs-Ei-FVF" firstAttribute="top" secondItem="6iM-BS-cXE" secondAttribute="bottom" id="6j7-WC-4ec"/>
+                                            <constraint firstItem="rom-ZC-7Vv" firstAttribute="leading" secondItem="l6O-MU-HkY" secondAttribute="leading" id="Ai4-by-WbX"/>
+                                            <constraint firstItem="6iM-BS-cXE" firstAttribute="top" secondItem="l6O-MU-HkY" secondAttribute="top" id="Ejs-Qg-xri"/>
+                                            <constraint firstItem="6iM-BS-cXE" firstAttribute="leading" secondItem="l6O-MU-HkY" secondAttribute="leading" constant="24" id="Mp6-66-mg6"/>
+                                            <constraint firstAttribute="trailing" secondItem="6iM-BS-cXE" secondAttribute="trailing" constant="24" id="O1u-qO-bAU"/>
+                                            <constraint firstAttribute="trailing" secondItem="rom-ZC-7Vv" secondAttribute="trailing" id="dGw-I4-g63"/>
+                                            <constraint firstItem="pFs-Ei-FVF" firstAttribute="leading" secondItem="l6O-MU-HkY" secondAttribute="leading" constant="16" id="h2f-Aj-ZHB"/>
+                                            <constraint firstAttribute="bottom" secondItem="rom-ZC-7Vv" secondAttribute="bottom" id="qRj-zF-kGN"/>
+                                            <constraint firstItem="rom-ZC-7Vv" firstAttribute="top" secondItem="pFs-Ei-FVF" secondAttribute="bottom" constant="8" id="wGg-GO-O7T"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="l6O-MU-HkY" firstAttribute="leading" secondItem="5nu-NK-yQl" secondAttribute="leading" id="66Q-0L-Yry"/>
+                                    <constraint firstAttribute="bottom" secondItem="l6O-MU-HkY" secondAttribute="bottom" id="AbC-Mz-nwf"/>
+                                    <constraint firstItem="l6O-MU-HkY" firstAttribute="top" secondItem="5nu-NK-yQl" secondAttribute="top" id="OlM-YZ-K55"/>
+                                    <constraint firstAttribute="bottom" secondItem="l6O-MU-HkY" secondAttribute="bottom" id="UDv-26-KrA"/>
+                                    <constraint firstAttribute="bottom" secondItem="l6O-MU-HkY" secondAttribute="bottom" id="ewO-7T-29g"/>
+                                    <constraint firstAttribute="trailing" secondItem="l6O-MU-HkY" secondAttribute="trailing" id="gFf-vg-iiU"/>
+                                    <constraint firstItem="l6O-MU-HkY" firstAttribute="width" secondItem="5nu-NK-yQl" secondAttribute="width" id="mqL-Eo-L2T"/>
+                                    <constraint firstItem="l6O-MU-HkY" firstAttribute="leading" secondItem="5nu-NK-yQl" secondAttribute="leading" id="qjI-EA-yBd"/>
+                                    <constraint firstItem="l6O-MU-HkY" firstAttribute="top" secondItem="5nu-NK-yQl" secondAttribute="top" id="ssd-bK-qi9"/>
+                                    <constraint firstAttribute="trailing" secondItem="l6O-MU-HkY" secondAttribute="trailing" id="y0i-F6-3Ex"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Fg7-8s-G2S"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="0q0-hT-wrO" firstAttribute="bottom" secondItem="Fg7-8s-G2S" secondAttribute="bottom" id="9pD-be-gLc"/>
+                            <constraint firstItem="5nu-NK-yQl" firstAttribute="leading" secondItem="Fg7-8s-G2S" secondAttribute="leading" id="BFe-n5-qdb"/>
+                            <constraint firstItem="Fg7-8s-G2S" firstAttribute="bottom" secondItem="5nu-NK-yQl" secondAttribute="bottom" id="Riq-40-d8j"/>
+                            <constraint firstItem="5nu-NK-yQl" firstAttribute="top" secondItem="Fg7-8s-G2S" secondAttribute="top" id="Sjc-3r-Dv2"/>
+                            <constraint firstItem="Fg7-8s-G2S" firstAttribute="top" secondItem="0q0-hT-wrO" secondAttribute="top" id="U8q-De-A4q"/>
+                            <constraint firstItem="Fg7-8s-G2S" firstAttribute="trailing" secondItem="5nu-NK-yQl" secondAttribute="trailing" id="Xxu-CB-gNn"/>
+                            <constraint firstItem="l6O-MU-HkY" firstAttribute="height" secondItem="OB3-Ct-Gs4" secondAttribute="height" id="bZx-bx-s8C"/>
+                            <constraint firstItem="Fg7-8s-G2S" firstAttribute="trailing" secondItem="0q0-hT-wrO" secondAttribute="trailing" id="iYQ-tz-ChH"/>
+                            <constraint firstItem="0q0-hT-wrO" firstAttribute="leading" secondItem="Fg7-8s-G2S" secondAttribute="leading" id="lC7-Wy-f74"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Choose Your Pokemon" largeTitleDisplayMode="always" id="a6B-Vw-YEJ"/>
+                    <connections>
+                        <outlet property="detailContainerView" destination="0q0-hT-wrO" id="iCP-DI-t5g"/>
+                        <outlet property="emptyInfoView" destination="Q5D-M8-J10" id="U45-DR-PjU"/>
+                        <outlet property="pokemonAdapter" destination="GjA-ol-Wva" id="xbu-cJ-HhG"/>
+                        <outlet property="scrollView" destination="5nu-NK-yQl" id="TFz-9T-CSy"/>
+                        <outlet property="searchBar" destination="pFs-Ei-FVF" id="7wT-t2-Tsm"/>
+                        <outlet property="subTitleLabel" destination="6iM-BS-cXE" id="DDg-iI-ict"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1894.2028985507247" y="77.678571428571431"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Leg-hm-X0Q">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="aAN-Wo-IYb" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bba-qb-AOw">
+                        <rect key="frame" x="0.0" y="48" width="414" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Y6W-OH-hqX" kind="relationship" relationship="rootViewController" id="yFC-5B-ENt"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="p23-wt-2Sh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="984.05797101449286" y="77.678571428571431"/>
+        </scene>
+    </scenes>
+</document>

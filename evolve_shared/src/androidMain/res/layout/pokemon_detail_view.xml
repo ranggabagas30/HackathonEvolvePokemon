@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#F2FFFFFF"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp">
+
+                <LinearLayout
+                    android:id="@+id/ll_pokemon_detail"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:gravity="top|center"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/rv_pokemon_detail_berry"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/iv_pokemon_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitCenter" />
+
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="220dp"
+                    app:layout_constraintEnd_toStartOf="@id/rv_pokemon_detail_berry"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <View
+                        android:id="@+id/shine"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:background="@drawable/bg_shine"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <ImageView
+                    android:id="@+id/iv_pokemon_detail_berry_up"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:rotation="180"
+                    android:src="@drawable/ic_caret_down"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_pokemon_detail_berry"
+                    android:layout_width="50dp"
+                    android:layout_height="160dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_white_round16_grey60"
+                    android:padding="7dp"
+                    android:visibility="invisible"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ll_pokemon_detail"
+                    app:layout_constraintTop_toBottomOf="@id/iv_pokemon_detail_berry_up" />
+
+                <ImageView
+                    android:id="@+id/iv_pokemon_detail_berry_down"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_caret_down"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/rv_pokemon_detail_berry" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/cg_pokemon_detail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="64dp"
+                    app:chipSpacingHorizontal="10dp"
+                    app:chipSpacingVertical="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/rv_pokemon_detail_berry" />
+
+                <TextView
+                    android:id="@+id/tv_pokemon_detail_title"
+                    style="@style/Text.Poppins.H3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    app:layout_constraintTop_toBottomOf="@id/cg_pokemon_detail" />
+
+                <View
+                    android:id="@+id/underline_title"
+                    android:layout_width="50dp"
+                    android:layout_height="2dp"
+                    android:background="@drawable/bg_primary_underline"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_pokemon_detail_title" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_pokemon_detail_stat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="24dp"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:layout_constraintTop_toBottomOf="@id/underline_title"
+                    app:spanCount="2" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cl_pokemon_detail_evolution"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="24dp"
+                    android:visibility="invisible"
+                    app:layout_constraintTop_toBottomOf="@id/rv_pokemon_detail_stat">
+
+                    <TextView
+                        android:id="@+id/tv_pokemon_detail_evolution_title"
+                        style="@style/Text.Poppins.H3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="@string/pokemon_detail_next_evolution"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:id="@+id/underline_evolution"
+                        android:layout_width="50dp"
+                        android:layout_height="2dp"
+                        android:background="@drawable/bg_primary_underline"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_pokemon_detail_evolution_title" />
+
+                    <TextView
+                        android:id="@+id/tv_pokemon_detail_evolution"
+                        style="@style/Text.Poppins.Body1.SemiBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        app:layout_constraintTop_toBottomOf="@id/underline_evolution" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/lpi_pokemon_detail"
+                        android:layout_width="0dp"
+                        android:layout_height="16dp"
+                        android:layout_marginTop="8dp"
+                        android:indeterminate="false"
+                        app:indicatorColor="@color/primary"
+                        app:layout_constraintEnd_toStartOf="@id/tv_pokemon_detail_evolution_info"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_pokemon_detail_evolution"
+                        app:trackColor="@color/grey20"
+                        app:trackCornerRadius="16dp"
+                        app:trackThickness="16dp" />
+
+                    <TextView
+                        android:id="@+id/tv_pokemon_detail_evolution_info"
+                        style="@style/Text.Poppins.Body3.Regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="8dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/lpi_pokemon_detail"
+                        app:layout_constraintTop_toBottomOf="@id/tv_pokemon_detail_evolution" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_pokemon_detail_action"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cl_pokemon_detail_evolution">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mb_pokemon_detail"
+                        style="@style/MaterialButton.Poppins.SolidPrimary.Rounded"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="24dp"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mb_pokemon_detail_close"
+                        style="@style/MaterialOutlinedButton.Poppins.StrokeNegative.Rounded"
+                        android:layout_width="36dp"
+                        android:layout_height="wrap_content"
+                        android:insetLeft="0dp"
+                        android:padding="0dp"
+                        app:icon="@drawable/ic_close"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp" />
+
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</layout>

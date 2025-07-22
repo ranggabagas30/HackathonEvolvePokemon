@@ -1,0 +1,23 @@
+platform :ios, '14.1'
+install! 'cocoapods', :disable_input_output_paths => true
+
+target 'example_ios' do
+    use_frameworks!
+    #enable for dev
+    pod 'Evolve', :path => '../'
+    pod 'EvolveShared', :path => '../'
+
+    # pod 'Evolve', :git => 'https://gitlab.com/kotlin-multiplatform-mobile/evolve', :tag => 'v1.0.0'
+    # pod 'EvolveShared', :git => 'https://gitlab.com/kotlin-multiplatform-mobile/evolve', :tag => 'v1.0.0'
+
+    pod 'core', :git => 'https://gitlab.com/kotlin-multiplatform-mobile/core', :tag => 'v1.5.1'
+    pod 'core_shared', :git => 'https://gitlab.com/kotlin-multiplatform-mobile/core', :tag => 'v1.5.1'
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+    end
+  end
+end
