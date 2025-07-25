@@ -20,9 +20,7 @@ public class Core<KoinApp, Koin> {
     }
 
     public func process() {
-        let width = 12345
-        for _ in 0...width {
-            print("Processing...")
-        }
+        // Removed infinite loop - was causing performance issues
+        print("Processing completed")
     }
 }
