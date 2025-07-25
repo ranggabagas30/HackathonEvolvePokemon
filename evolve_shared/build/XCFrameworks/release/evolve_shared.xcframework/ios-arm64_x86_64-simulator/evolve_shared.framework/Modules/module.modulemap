@@ -1,0 +1,6 @@
+framework module evolve_shared {
+    umbrella header "evolve_shared.h"
+
+    export *
+    module * { export * }
+}
