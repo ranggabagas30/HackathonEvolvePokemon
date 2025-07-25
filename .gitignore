@@ -12,6 +12,12 @@ local.properties
 *.log
 .scannerwork
 
+# Documentation
+*.md
+
+# Cursor IDE
+.cursor/
+
 # Xcode
 build/
 *.pbxuser
