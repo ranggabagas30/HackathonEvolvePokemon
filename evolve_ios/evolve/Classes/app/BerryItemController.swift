@@ -1,5 +1,6 @@
 import UIKit
 import evolve_shared
+import SDWebImage
 
 class BerryItemController: UICollectionViewCell {
     @IBOutlet weak var imageView: UIImageView!
@@ -20,6 +21,7 @@ class BerryItemController: UICollectionViewCell {
     public func configure(with item: Berry) {
         berry = item
         if let i = item.image {
+            imageView?.sd_imageIndicator = SDWebImageActivityIndicator.gray
             imageView?.sd_setImage(with: URL(string: i))
         }
     }

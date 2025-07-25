@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -46,7 +46,7 @@
                                     <rect key="frame" x="316" y="0.0" width="50" height="220"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Qi6-6o-fd0">
-                                            <rect key="frame" x="0.0" y="0.0" width="50" height="18.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="50" height="21.5"/>
                                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                             <state key="normal" image="arrowtriangle.up.fill" catalog="system"/>
                                             <connections>
@@ -67,7 +67,7 @@
                                             </collectionViewFlowLayout>
                                         </collectionView>
                                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dt6-Kz-9aA">
-                                            <rect key="frame" x="0.0" y="201.5" width="50" height="18.5"/>
+                                            <rect key="frame" x="0.0" y="198.5" width="50" height="21.5"/>
                                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                             <state key="normal" image="arrowtriangle.down.fill" catalog="system"/>
                                             <connections>
@@ -85,13 +85,13 @@
                             </constraints>
                         </stackView>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pokemon" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TmQ-us-ies">
-                            <rect key="frame" x="0.0" y="236" width="100.5" height="30"/>
+                            <rect key="frame" x="0.0" y="236" width="112.5" height="33.5"/>
                             <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="5Am-w6-oQh" customClass="PokemonStatAdapter" customModule="evolve" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="282" width="366" height="165"/>
+                            <rect key="frame" x="0.0" y="285.5" width="366" height="165"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="165" id="VIm-fZ-vXV"/>
@@ -104,22 +104,22 @@
                             </collectionViewFlowLayout>
                         </collectionView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YF1-v4-Gbk">
-                            <rect key="frame" x="0.0" y="471" width="366" height="90"/>
+                            <rect key="frame" x="0.0" y="474.5" width="366" height="90"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Next Evolution" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="W0b-Cb-j7A">
-                                    <rect key="frame" x="0.0" y="0.0" width="155" height="30"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="174" height="33.5"/>
                                     <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ivysour" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3qr-DD-FA5">
-                                    <rect key="frame" x="0.0" y="46" width="55.5" height="20.5"/>
+                                    <rect key="frame" x="0.0" y="49.5" width="55.5" height="20.5"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="FrZ-WP-kIc">
-                                    <rect key="frame" x="0.0" y="74.5" width="366" height="20.5"/>
+                                    <rect key="frame" x="0.0" y="78" width="366" height="20.5"/>
                                     <subviews>
                                         <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="b6M-LG-vLJ">
                                             <rect key="frame" x="0.0" y="0.0" width="265" height="20.5"/>
@@ -149,7 +149,7 @@
                             </constraints>
                         </view>
                         <stackView opaque="NO" contentMode="scaleToFill" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="MWj-wa-8Ir">
-                            <rect key="frame" x="174" y="609" width="18.5" height="30"/>
+                            <rect key="frame" x="172.5" y="612.5" width="21.5" height="30"/>
                             <subviews>
                                 <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iYU-3w-Xma">
                                     <rect key="frame" x="0.0" y="0.0" width="0.0" height="30"/>
@@ -160,7 +160,7 @@
                                     </connections>
                                 </button>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hiI-F5-ff0">
-                                    <rect key="frame" x="0.0" y="0.0" width="18.5" height="30"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="21.5" height="30"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" image="arrow.down" catalog="system"/>
                                     <connections>
@@ -170,7 +170,7 @@
                             </subviews>
                         </stackView>
                     </subviews>
-                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstItem="YF1-v4-Gbk" firstAttribute="leading" secondItem="nbT-Mn-e5i" secondAttribute="leading" id="24u-sq-Tht"/>
                         <constraint firstAttribute="trailing" secondItem="5Am-w6-oQh" secondAttribute="trailing" id="4rZ-uT-ly5"/>
@@ -192,8 +192,9 @@
             <viewLayoutGuide key="safeArea" id="NwH-Eu-dyM"/>
             <color key="backgroundColor" white="1" alpha="0.89590231788079466" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="nbT-Mn-e5i" firstAttribute="leading" secondItem="NwH-Eu-dyM" secondAttribute="leading" constant="24" id="2wA-FN-T68"/>
-                <constraint firstAttribute="trailing" secondItem="nbT-Mn-e5i" secondAttribute="trailing" constant="24" id="ndr-w5-Tdw"/>
+                <constraint firstItem="nbT-Mn-e5i" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="NwH-Eu-dyM" secondAttribute="leading" constant="24" id="2wA-FN-T68"/>
+                <constraint firstItem="nbT-Mn-e5i" firstAttribute="centerX" secondItem="sLI-Np-2iy" secondAttribute="centerX" id="lBH-K9-7dO"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="nbT-Mn-e5i" secondAttribute="trailing" constant="24" id="ndr-w5-Tdw"/>
                 <constraint firstItem="nbT-Mn-e5i" firstAttribute="centerY" secondItem="sLI-Np-2iy" secondAttribute="centerY" id="nfe-sl-Qvl"/>
                 <constraint firstItem="nbT-Mn-e5i" firstAttribute="height" secondItem="sLI-Np-2iy" secondAttribute="height" multiplier="0.8" id="qLU-o5-a5m"/>
             </constraints>
@@ -201,9 +202,9 @@
         </view>
     </objects>
     <resources>
-        <image name="arrow.down" catalog="system" width="120" height="128"/>
-        <image name="arrowtriangle.down.fill" catalog="system" width="128" height="124"/>
-        <image name="arrowtriangle.up.fill" catalog="system" width="128" height="124"/>
+        <image name="arrow.down" catalog="system" width="118" height="128"/>
+        <image name="arrowtriangle.down.fill" catalog="system" width="128" height="120"/>
+        <image name="arrowtriangle.up.fill" catalog="system" width="128" height="120"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
