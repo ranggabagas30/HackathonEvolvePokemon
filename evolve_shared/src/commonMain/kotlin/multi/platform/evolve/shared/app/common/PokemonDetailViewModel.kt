@@ -29,14 +29,14 @@ class PokemonDetailViewModel : KoinComponent, CoreViewModel() {
     var lastEatenBerry: Berry? = null
     var pokemon = MutableStateFlow<Pokemon?>(null)
     var nextPokemon = MutableStateFlow<Pokemon?>(null)
-    var berries = MutableStateFlow<List<Berry>?>(null)
+    var berries = MutableStateFlow<MutableList<Berry>?>(null)
     var onUpdateParent = MutableStateFlow<PokemonUrl?>(null)
     var onEvolve = MutableStateFlow<String?>(null)
     var log = MutableStateFlow<String?>(null)
     var emotion = MutableStateFlow<String?>(null)
 
     fun getPokemonDetailLocal(nameArg: String? = null) {
-        viewModelScope.launch {
+        scope.launch {
             loadingIndicator.value = true
             val pokemonLocal = getPokemonDetailLocalUseCase(nameArg ?: name)
             pokemonLocal?.let {
@@ -45,61 +45,62 @@ class PokemonDetailViewModel : KoinComponent, CoreViewModel() {
                 loadingIndicator.value = false
             } ?: run {
                 getPokemonDetailNetwork(nameArg)
-                loadingIndicator.value = false
             }
         }
     }
 
     fun getPokemonDetailNetwork(nameArg: String? = null) {
-        viewModelScope.launch {
-            loadingIndicator.value = true
+        scope.launch {
+            scope.launch { loadingIndicator.value = true }
             try {
                 val response = getPokemonDetailNetworkUseCase(nameArg ?: name)
                 response?.let {
-                    updateParent(it.name, pokemonArg = it)
-                    if (name.isEmpty() || name == it.name) pokemon.value = it
-                    else nextPokemon.value = it
+                    updateParent(scope, it.name, pokemonArg = it)
+                    scope.launch {
+                        if (name.isEmpty() || name == it.name) pokemon.value = it
+                        else nextPokemon.value = it
+                    }
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                pokemon.value = null
-            } finally {
-                loadingIndicator.value = false
+                scope.launch { pokemon.value = null }
             }
         }
     }
 
     fun getBerriesLocal() {
-        viewModelScope.launch {
-            loadingIndicator.value = true
+        scope.launch {
             val berriessLocal = getBerriesLocalUseCase()
             berriessLocal.takeIf { it.isNotEmpty() }?.let {
-                berries.value = it
+                berries.value = it.toMutableList()
+                loadingIndicator.value = false
             } ?: run {
                 getBerriesNetwork()
             }
-            loadingIndicator.value = false
         }
     }
 
     private fun getBerriesNetwork() {
-        viewModelScope.launch {
-            loadingIndicator.value = true
-            toastMessage.value = "Downloading berry data..."
+        scope.launch {
+            scope.launch {
+                loadingIndicator.value = true
+                toastMessage.value = "Downloading berry data..."
+            }
             try {
                 val response = getBerriesNetworkUseCase(0, 100000)
-                berries.value = response
+                scope.launch {
+                    berries.value = response
+                    loadingIndicator.value = false
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
-                berries.value = listOf()
-            } finally {
-                loadingIndicator.value = false
+                scope.launch { berries.value = mutableListOf() }
             }
         }
     }
 
     fun feed(givenBerry: Berry) {
-        viewModelScope.launch {
+        scope.launch {
             loadingIndicator.value = true
             try {
                 val newWeight =
@@ -112,94 +113,95 @@ class PokemonDetailViewModel : KoinComponent, CoreViewModel() {
 
                         lastEatenBerry = givenBerry
                         val firmnessName = lastEatenBerry?.firmnessName?.replace("-", " ")
-                        if (newWeight > beforeWeight ?: newWeight) {
+                        if (newWeight > beforeWeight!!) {
                             successMessage.value =
                                 "Yummy! I Like this $firmnessName berry! (+${givenBerry.weight})"
                             emotion.value = "happy"
                         } else {
                             errorMessage.value =
-                                "Ugh, I already eat $firmnessName berry! (-${givenBerry.weight ?: 0 * 2})"
+                                "Ugh, I already eat $firmnessName berry! (-${givenBerry.weight!! * 2})"
                             emotion.value = "sad"
                         }
                     }
                 }
+                loadingIndicator.value = false
             } catch (e: Exception) {
                 e.printStackTrace()
+                loadingIndicator.value = false
                 errorMessage.value = e.message
                 emotion.value = "sad"
-            } finally {
-                loadingIndicator.value = true
             }
         }
     }
 
     fun add(nameArg: String? = null) {
-        updateParent(nameArg, true)
+        updateParent(scope, nameArg, true)
     }
 
     fun evolve() {
-        viewModelScope.launch {
-            loadingIndicator.value = true
+        scope.launch {
             try {
                 pokemon.value?.let {
                     setPokemonDetailLocalUseCase(it.clone().apply { weight = it.weightCache })
                     lastEatenBerry = null
-                    updateParent(isChosenArg = false, evolve = true)
-                    updateParent(nextPokemon.value?.name, isChosenArg = true)
+                    updateParent(scope, isChosenArg = false, evolve = true)
+                    updateParent(scope, nextPokemon.value?.name, isChosenArg = true)
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                errorMessage.value = e.message
-            } finally {
                 loadingIndicator.value = false
+                errorMessage.value = e.message
             }
         }
     }
 
     fun delete() {
-        viewModelScope.launch {
-            loadingIndicator.value = true
+        scope.launch {
             try {
                 pokemon.value?.let {
                     setPokemonDetailLocalUseCase(it.clone().apply { weight = it.weightCache })
-                    updateParent(isChosenArg = false)
+                    updateParent(scope, isChosenArg = false)
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                errorMessage.value = e.message
-            } finally {
                 loadingIndicator.value = false
+                errorMessage.value = e.message
             }
         }
     }
 
     private fun updateParent(
+        coroutine: CoroutineScope,
         nameArg: String? = null,
         isChosenArg: Boolean? = null,
         evolve: Boolean? = null,
         pokemonArg: Pokemon? = null
     ) {
-        viewModelScope.launch {
-            loadingIndicator.value = true
+        coroutine.launch {
+            scope.launch { loadingIndicator.value = true }
             try {
                 var pokemonUrl = getPokemonsLocalUseCase(0, 1, nameArg ?: name).firstOrNull()
                 pokemonUrl?.let { it ->
                     pokemonUrl = it.clone().apply { isChosen = isChosenArg }
-                    if (pokemonArg != null) pokemonUrl?.pokemon = pokemonArg
-                    if (setPokemonLocalUseCase(pokemonUrl )) {
-                        notifySucceedUpdate(isChosenArg, evolve, pokemonUrl ?: PokemonUrl())
+                    if (pokemonArg != null) pokemonUrl!!.pokemon = pokemonArg
+                    if (setPokemonLocalUseCase(pokemonUrl!!)) {
+                        scope.launch { notifySucceedUpdate(isChosenArg, evolve, pokemonUrl!!) }
                     } else {
-                        errorMessage.value = "Failed to save pokemon!"
+                        scope.launch { errorMessage.value = "Failed save pokemons!" }
                     }
                 } ?: run {
-                    errorMessage.value =
-                        "Cannot update parent of ${nameArg ?: name}, parent not found!"
+                    scope.launch {
+                        errorMessage.value =
+                            "Cannot update parent of ${nameArg ?: name}, parent not found!"
+                    }
                 }
+                scope.launch { loadingIndicator.value = false }
             } catch (e: Exception) {
                 e.printStackTrace()
-                errorMessage.value = e.message
-            } finally {
-                loadingIndicator.value = false
+                scope.launch {
+                    loadingIndicator.value = false
+                    errorMessage.value = e.message
+                }
             }
         }
     }
@@ -226,7 +228,7 @@ class PokemonDetailViewModel : KoinComponent, CoreViewModel() {
         var nameNextPokemon: String? = null
         pokemonEvolution?.evolvesTo?.takeIf { it.isNotEmpty() }?.get(0)?.let { e ->
             e.species?.let { s ->
-                val split = s.url?.split("/")
+                val split = s.url!!.split("/")
                 if (name != s.name && id > 0 && split[split.size - 2].toInt() > id) {
                     nameNextPokemon = s.name
                     getPokemonDetailLocal(s.name)
