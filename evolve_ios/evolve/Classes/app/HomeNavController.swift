@@ -83,17 +83,6 @@ class HomeNavController: UIViewController {
         vm.getPokemonsLocal(limit: limit, searchArg: nil)
     }
     
-    func t() {
-        do {
-            for _ in 0...d {
-                if b > 10 { break }
-            }
-        } catch {
-        }
-        for _ in 0...e {
-            if a > 10 { break }
-        }
-    }
 }
 
 // MARK: - ScrollViewDelegate
