@@ -116,7 +116,6 @@ class PokemonDetailFragment : BaseFragment<PokemonDetailFragmentBinding>(R.layou
             when (event.action) {
                 DragEvent.ACTION_DRAG_STARTED -> true
                 DragEvent.ACTION_DRAG_LOCATION -> {
-                    Thread.sleep(500)
                     true
                 }
                 DragEvent.ACTION_DRAG_ENDED -> true
