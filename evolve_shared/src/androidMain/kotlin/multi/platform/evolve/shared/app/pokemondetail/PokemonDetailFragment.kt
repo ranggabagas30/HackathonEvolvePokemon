@@ -112,15 +112,14 @@ class PokemonDetailFragment : BaseFragment<PokemonDetailFragmentBinding>(R.layou
             remaining
         }
 
-        private val dragDebouncer = Debouncer(lifecycleScope, 16L) // 60 FPS
         binding.detail.clContainer.setOnDragListener { _, event ->
             when (event.action) {
+                DragEvent.ACTION_DRAG_STARTED -> true
                 DragEvent.ACTION_DRAG_LOCATION -> {
-                    dragDebouncer.submit {
-                        // Handle drag location updates
-                    }
                     true
                 }
+                DragEvent.ACTION_DRAG_ENDED -> true
+                else -> false
             }
         }
 
