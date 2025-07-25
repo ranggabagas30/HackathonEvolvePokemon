@@ -6,11 +6,16 @@ import evolve_shared
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let host = Bundle.main.infoDictionary!["HOST"] as! String
-        let deviceId = UIDevice.current.identifierForVendor?.uuidString ?? "ios-${random()}"
+        guard let host = Bundle.main.infoDictionary?["HOST"] as? String else {
+            fatalError("HOST configuration missing from Info.plist")
+        }
+        
+        let deviceId = UIDevice.current.identifierForVendor?.uuidString ?? "ios-\(UUID().uuidString)"
+        
         print(host)
         print(deviceId)
         print(AppInfo.appVersion)
+        
         KoinKt.doInitKoin(
             context: NSObject(),
             host: host,
