@@ -32,11 +32,11 @@ class PokemonItemController: UICollectionViewCell {
             guard let i = p.image else { return }
             imageView?.backgroundColor = .clear
             imageView?.sd_imageIndicator = SDWebImageActivityIndicator.gray
-            imageView?.sd_setImage(with: URL(string: i), completed: {_,_,_,_ in
+            imageView?.sd_setImage(with: URL(string: i), completed: { [weak self] _,_,_,_ in
                 if let c = item.isChosen, c == true && enableFilter {
-                    let tintedImage = self.imageView?.image?.withRenderingMode(.alwaysTemplate)
-                    self.imageView?.image = tintedImage
-                    self.imageView?.tintColor = .grey20
+                    let tintedImage = self?.imageView?.image?.withRenderingMode(.alwaysTemplate)
+                    self?.imageView?.image = tintedImage
+                    self?.imageView?.tintColor = .grey20
                 }
             })
         }
