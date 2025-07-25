@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFrameworkConfig
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.kotlin.cocoapods)
+//    alias(libs.plugins.kotlin.cocoapods)
     alias(libs.plugins.android.application)
     alias(libs.plugins.gms)
     alias(libs.plugins.crashlytics)
@@ -126,26 +126,26 @@ kotlin {
         }
     }
 
-    if (isMacOs) {
-        iosX64()
-        iosArm64()
-        iosSimulatorArm64()
-
-        cocoapods {
-            val xcf = XCFrameworkConfig(project)
-            name = "RunnerCompose"
-            summary = "Runner"
-            homepage = "https://gitlab.com/kotlin-multiplatform-mobile"
-            version = appVersionName
-            ios.deploymentTarget = iosDeploymentTarget
-            framework {
-                baseName = "RunnerCompose"
-                isStatic = false
-                xcf.add(this)
-            }
-            podfile = project.file("../example_ios/Podfile")
-        }
-    }
+//    if (isMacOs) {
+//        iosX64()
+//        iosArm64()
+//        iosSimulatorArm64()
+//
+//        cocoapods {
+//            val xcf = XCFrameworkConfig(project)
+//            name = "RunnerCompose"
+//            summary = "Runner"
+//            homepage = "https://gitlab.com/kotlin-multiplatform-mobile"
+//            version = appVersionName
+//            ios.deploymentTarget = iosDeploymentTarget
+//            framework {
+//                baseName = "RunnerCompose"
+//                isStatic = false
+//                xcf.add(this)
+//            }
+//            podfile = project.file("../example_ios/Podfile")
+//        }
+//    }
 
     sourceSets {
         val commonMain by getting {
@@ -165,21 +165,21 @@ kotlin {
             }
         }
 
-        if (isMacOs) {
-            val iosX64Main by getting
-            val iosArm64Main by getting
-            val iosSimulatorArm64Main by getting
-            val iosMain by creating {
-                dependsOn(commonMain)
-                iosX64Main.dependsOn(this)
-                iosArm64Main.dependsOn(this)
-                iosSimulatorArm64Main.dependsOn(this)
-                dependencies {}
-            }
-            val iosX64Test by getting
-            val iosArm64Test by getting
-            val iosSimulatorArm64Test by getting
-        }
+//        if (isMacOs) {
+//            val iosX64Main by getting
+//            val iosArm64Main by getting
+//            val iosSimulatorArm64Main by getting
+//            val iosMain by creating {
+//                dependsOn(commonMain)
+//                iosX64Main.dependsOn(this)
+//                iosArm64Main.dependsOn(this)
+//                iosSimulatorArm64Main.dependsOn(this)
+//                dependencies {}
+//            }
+//            val iosX64Test by getting
+//            val iosArm64Test by getting
+//            val iosSimulatorArm64Test by getting
+//        }
     }
 }
 

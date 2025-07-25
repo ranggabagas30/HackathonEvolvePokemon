@@ -4,7 +4,7 @@ import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFrameworkConfig
 
 plugins {
-    alias(libs.plugins.kotlin.cocoapods)
+//    alias(libs.plugins.kotlin.cocoapods)
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.library)
@@ -81,26 +81,26 @@ kotlin {
         }
     }
 
-    if (isMacOs) {
-        iosX64()
-        iosArm64()
-        iosSimulatorArm64()
-
-        cocoapods {
-            val xcf = XCFrameworkConfig(project)
-            name = "${appName}Shared"
-            homepage = "https://gitlab.com/kotlin-multiplatform-mobile/evolve"
-            summary = "Evolve Shared"
-            version = appVersionName
-            ios.deploymentTarget = iosDeploymentTarget
-            osx.deploymentTarget = osxDeploymentTarget
-            framework {
-                freeCompilerArgs += listOf("-g")
-                isStatic = false
-                xcf.add(this)
-            }
-        }
-    }
+//    if (isMacOs) {
+//        iosX64()
+//        iosArm64()
+//        iosSimulatorArm64()
+//
+//        cocoapods {
+//            val xcf = XCFrameworkConfig(project)
+//            name = "${appName}Shared"
+//            homepage = "https://gitlab.com/kotlin-multiplatform-mobile/evolve"
+//            summary = "Evolve Shared"
+//            version = appVersionName
+//            ios.deploymentTarget = iosDeploymentTarget
+//            osx.deploymentTarget = osxDeploymentTarget
+//            framework {
+//                freeCompilerArgs += listOf("-g")
+//                isStatic = false
+//                xcf.add(this)
+//            }
+//        }
+//    }
 
     sourceSets {
         val commonMain by getting {
@@ -123,23 +123,23 @@ kotlin {
             resources.srcDir("./res")
         }
 
-        if (isMacOs) {
-            val iosX64Main by getting
-            val iosArm64Main by getting
-            val iosSimulatorArm64Main by getting
-            val iosMain by creating {
-                dependsOn(commonMain)
-                iosX64Main.dependsOn(this)
-                iosArm64Main.dependsOn(this)
-                iosSimulatorArm64Main.dependsOn(this)
-                dependencies {
-                    api(libs.ktor.darwin)
-                }
-            }
-            val iosX64Test by getting
-            val iosArm64Test by getting
-            val iosSimulatorArm64Test by getting
-        }
+//        if (isMacOs) {
+//            val iosX64Main by getting
+//            val iosArm64Main by getting
+//            val iosSimulatorArm64Main by getting
+//            val iosMain by creating {
+//                dependsOn(commonMain)
+//                iosX64Main.dependsOn(this)
+//                iosArm64Main.dependsOn(this)
+//                iosSimulatorArm64Main.dependsOn(this)
+//                dependencies {
+//                    api(libs.ktor.darwin)
+//                }
+//            }
+//            val iosX64Test by getting
+//            val iosArm64Test by getting
+//            val iosSimulatorArm64Test by getting
+//        }
     }
 
     task("testClasses")
