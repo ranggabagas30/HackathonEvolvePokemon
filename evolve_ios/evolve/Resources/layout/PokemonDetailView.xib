@@ -34,16 +34,16 @@
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nbT-Mn-e5i">
-                    <rect key="frame" x="24" y="116" width="366" height="717"/>
+                    <rect key="frame" x="24" y="116" width="342" height="717"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" translatesAutoresizingMaskIntoConstraints="NO" id="u5a-n1-0h2">
-                            <rect key="frame" x="0.0" y="0.0" width="366" height="220"/>
+                            <rect key="frame" x="0.0" y="0.0" width="342" height="220"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="wij-H2-GbT">
-                                    <rect key="frame" x="0.0" y="0.0" width="316" height="220"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="292" height="220"/>
                                 </imageView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="8zh-0e-nDC">
-                                    <rect key="frame" x="316" y="0.0" width="50" height="220"/>
+                                    <rect key="frame" x="292" y="0.0" width="50" height="220"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Qi6-6o-fd0">
                                             <rect key="frame" x="0.0" y="0.0" width="50" height="21.5"/>
@@ -57,6 +57,7 @@
                                             <rect key="frame" x="0.0" y="36.5" width="50" height="147"/>
                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                             <constraints>
+                                                <constraint firstAttribute="width" constant="50" id="5CD-wK-oE1"/>
                                                 <constraint firstAttribute="height" constant="147" id="ULy-jQ-IWi"/>
                                             </constraints>
                                             <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Vkb-95-di5">
@@ -85,13 +86,13 @@
                             </constraints>
                         </stackView>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pokemon" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TmQ-us-ies">
-                            <rect key="frame" x="0.0" y="236" width="366" height="33.5"/>
+                            <rect key="frame" x="0.0" y="236" width="342" height="33.5"/>
                             <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="5Am-w6-oQh" customClass="PokemonStatAdapter" customModule="evolve" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="285.5" width="366" height="165"/>
+                            <rect key="frame" x="0.0" y="285.5" width="342" height="165"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="165" id="VIm-fZ-vXV"/>
@@ -104,29 +105,32 @@
                             </collectionViewFlowLayout>
                         </collectionView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YF1-v4-Gbk">
-                            <rect key="frame" x="0.0" y="474.5" width="366" height="90"/>
+                            <rect key="frame" x="0.0" y="474.5" width="342" height="90"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Next Evolution" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="W0b-Cb-j7A">
-                                    <rect key="frame" x="0.0" y="0.0" width="366" height="33.5"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="342" height="33.5"/>
                                     <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ivysour" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3qr-DD-FA5">
-                                    <rect key="frame" x="0.0" y="49.5" width="366" height="20.5"/>
+                                    <rect key="frame" x="0.0" y="49.5" width="342" height="20.5"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="FrZ-WP-kIc">
-                                    <rect key="frame" x="0.0" y="78" width="366" height="20.5"/>
+                                    <rect key="frame" x="0.0" y="78" width="342" height="20.5"/>
                                     <subviews>
                                         <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="b6M-LG-vLJ">
-                                            <rect key="frame" x="0.0" y="0.0" width="281" height="20.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="230" height="20.5"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" priority="250" constant="230" id="n1u-aS-1x6"/>
+                                            </constraints>
                                         </progressView>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="(1/100) Kg" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ksl-dS-g4F">
-                                            <rect key="frame" x="289" y="0.0" width="77" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <rect key="frame" x="238" y="0.0" width="104" height="20.5"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
@@ -150,8 +154,8 @@
                                 <constraint firstAttribute="trailing" secondItem="3qr-DD-FA5" secondAttribute="trailing" id="xIt-J3-XIo"/>
                             </constraints>
                         </view>
-                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="MWj-wa-8Ir">
-                            <rect key="frame" x="0.0" y="612.5" width="366" height="30"/>
+                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MWj-wa-8Ir">
+                            <rect key="frame" x="0.0" y="612.5" width="342" height="30"/>
                             <subviews>
                                 <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iYU-3w-Xma">
                                     <rect key="frame" x="0.0" y="0.0" width="0.0" height="30"/>
@@ -162,7 +166,7 @@
                                     </connections>
                                 </button>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hiI-F5-ff0">
-                                    <rect key="frame" x="0.0" y="0.0" width="366" height="30"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="342" height="30"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" image="arrow.down" catalog="system"/>
                                     <connections>
@@ -199,8 +203,7 @@
             <constraints>
                 <constraint firstItem="nbT-Mn-e5i" firstAttribute="leading" secondItem="NwH-Eu-dyM" secondAttribute="leading" constant="24" id="2wA-FN-T68"/>
                 <constraint firstItem="nbT-Mn-e5i" firstAttribute="top" secondItem="NwH-Eu-dyM" secondAttribute="top" constant="20" id="H7I-hP-hmE"/>
-                <constraint firstItem="nbT-Mn-e5i" firstAttribute="centerX" secondItem="sLI-Np-2iy" secondAttribute="centerX" id="lBH-K9-7dO"/>
-                <constraint firstAttribute="trailing" secondItem="nbT-Mn-e5i" secondAttribute="trailing" constant="24" id="ndr-w5-Tdw"/>
+                <constraint firstItem="NwH-Eu-dyM" firstAttribute="trailing" secondItem="nbT-Mn-e5i" secondAttribute="trailing" constant="48" id="ndr-w5-Tdw"/>
                 <constraint firstItem="nbT-Mn-e5i" firstAttribute="height" secondItem="sLI-Np-2iy" secondAttribute="height" multiplier="0.8" id="qLU-o5-a5m"/>
             </constraints>
             <point key="canvasLocation" x="1385.5072463768117" y="-109.15178571428571"/>

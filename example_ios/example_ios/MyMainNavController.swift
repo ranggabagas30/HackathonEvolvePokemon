@@ -28,6 +28,7 @@ class MyMainNavController: UIViewController {
             var config = UIButton.Configuration.filled()
             config.cornerStyle = .capsule
             newGameButton.configuration = config
+            continueButton.configuration = config
         } else {
             // TODO: set new game button style
         }
