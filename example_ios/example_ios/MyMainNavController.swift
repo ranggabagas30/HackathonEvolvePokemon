@@ -11,7 +11,13 @@ class MyMainNavController: UIViewController {
     @IBAction func newGameAction(_ sender: Any) {
         Preferences.value(forKey: EvolveConstant.shared.ONBOARDING_KEY, value: false)
         Preferences.value(forKey: EvolveConstant.shared.EVOLVING_KEY, value: "")
-        EvolveKoinKt.deleteRealm()
+        
+        do {
+            try EvolveKoinKt.deleteRealm()
+        } catch {
+            print("Failed to delete Realm database: \(error)")
+        }
+        
         performSegue(withIdentifier: "MyMainToMainNav", sender: nil)
     }
     
@@ -24,13 +30,19 @@ class MyMainNavController: UIViewController {
         continueButton.tintColor = .primary
         newGameButton.tintColor = .primary
         newGameButton.layer.cornerRadius = newGameButton.bounds.height / 2
+        
         if #available(iOS 15.0, *) {
             var config = UIButton.Configuration.filled()
             config.cornerStyle = .capsule
             newGameButton.configuration = config
         } else {
-            // TODO: set new game button style
+            // iOS 14 compatible button styling
+            newGameButton.backgroundColor = .primary
+            newGameButton.setTitleColor(.white, for: .normal)
+            newGameButton.layer.cornerRadius = newGameButton.bounds.height / 2
+            newGameButton.layer.masksToBounds = true
         }
+        
         let isEvolving = Preferences.value(forKey: EvolveConstant.shared.EVOLVING_KEY, defaultValue: "")
         if isEvolving.isEmpty {
             continueButton.isHidden = true
