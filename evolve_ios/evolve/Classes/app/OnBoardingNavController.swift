@@ -120,6 +120,7 @@ class OnBoardingNavController: UIViewController {
             self.vm.choose()
         })
         chooseSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        chooseSheet.view.tintColor = .blue
         present(chooseSheet, animated: true, completion: nil)
     }
     
