@@ -48,9 +48,9 @@ public class GenericItemAdapter: UICollectionView {
                 }
             }
             var range = [Int]()
-            if visibles.min()! != 0 {
+            if let minVisible = visibles.min(), minVisible != 0 {
                 var count = 0
-                for i in (visibles.min()!-Int(EvolveConstant.shared.LIST_LIMIT))...(visibles.min()!-1) {
+                for i in (minVisible-Int(EvolveConstant.shared.LIST_LIMIT))...(minVisible-1) {
                     if count == EvolveConstant.shared.LIST_LIMIT {
                         break
                     } else if i < 0 {
@@ -61,9 +61,9 @@ public class GenericItemAdapter: UICollectionView {
                 }
             }
             let lastIndex = items.count
-            if visibles.max()! != lastIndex {
+            if let maxVisible = visibles.max(), maxVisible != lastIndex {
                 var count = 0
-                for i in (visibles.max()!+1)...lastIndex {
+                for i in (maxVisible+1)...lastIndex {
                     if count == EvolveConstant.shared.LIST_LIMIT {
                         break
                     }
@@ -171,7 +171,7 @@ extension GenericItemAdapter {
             if itemsCache.count == 0 && items.count > 0 {
                 clear()
             }
-            let lastIndex = items.count - 1
+            let lastIndex = items.count != 0 ? items.count - 1 : -1
             process()
             if count < EvolveConstant.shared.LIST_LIMIT {
                 isLastPage = true

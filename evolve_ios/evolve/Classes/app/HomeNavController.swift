@@ -13,11 +13,11 @@ class HomeNavController: UIViewController {
     @IBOutlet weak var detailContainerView: PokemonDetailView!
     @IBOutlet weak var emptyInfoView: UILabel!
     
-    private let a = 4.0
-    private let b = 5.0
-    private let c = 5.0
-    private let d = 6
-    private let e = 6
+    private let horizontalMargin: Double = 4.0
+    private let columnsCount: Double = 5.0
+    private let itemSpacing: Double = 5.0
+    private let maxItems: Int = 6
+    private let maxCacheItems: Int = 6
     private var vm = PokemonListViewModel()
     private var vmDetail = PokemonDetailViewModel()
     private var refreshControl: UIRefreshControl!
@@ -83,17 +83,6 @@ class HomeNavController: UIViewController {
         vm.getPokemonsLocal(limit: limit, searchArg: nil)
     }
     
-    func t() {
-        do {
-            for _ in 0...d {
-                if b > 10 { break }
-            }
-        } catch {
-        }
-        for _ in 0...e {
-            if a > 10 { break }
-        }
-    }
 }
 
 // MARK: - ScrollViewDelegate
@@ -120,8 +109,8 @@ extension HomeNavController: UISearchBarDelegate {
 // MARK: - Action
 extension HomeNavController {
     func setupPokemonsAdapter() {
-        let marginsAndInsets: Double = a * 2.0 + c * (b - 1)
-        let itemWidth = ((pokemonAdapter.bounds.size.width - marginsAndInsets) / b).rounded(.down)
+        let marginsAndInsets: Double = horizontalMargin * 2.0 + itemSpacing * (columnsCount - 1)
+        let itemWidth = ((pokemonAdapter.bounds.size.width - marginsAndInsets) / columnsCount).rounded(.down)
         pokemonAdapter.itemSize = CGSize(width: itemWidth, height: itemWidth)
         pokemonAdapter.shadowOpacity = 0.1
         pokemonAdapter.fetchData = {

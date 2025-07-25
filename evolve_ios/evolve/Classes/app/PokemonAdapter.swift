@@ -52,9 +52,9 @@ public class PokemonAdapter: UICollectionView {
                 }
             }
             var range = [Int]()
-            if visibles.min()! != 0 {
+            if let minVisible = visibles.min(), minVisible != 0 {
                 var count = 0
-                for i in (visibles.min()!-Int(EvolveConstant.shared.LIST_LIMIT))...(visibles.min()!-1) {
+                for i in (minVisible-Int(EvolveConstant.shared.LIST_LIMIT))...(minVisible-1) {
                     if count == EvolveConstant.shared.LIST_LIMIT {
                         break
                     } else if i < 0 {
@@ -65,9 +65,9 @@ public class PokemonAdapter: UICollectionView {
                 }
             }
             let lastIndex = items.count
-            if visibles.max()! != lastIndex {
+            if let maxVisible = visibles.max(), maxVisible != lastIndex {
                 var count = 0
-                for i in (visibles.max()!+1)...lastIndex {
+                for i in (maxVisible+1)...lastIndex {
                     if count == EvolveConstant.shared.LIST_LIMIT {
                         break
                     }
