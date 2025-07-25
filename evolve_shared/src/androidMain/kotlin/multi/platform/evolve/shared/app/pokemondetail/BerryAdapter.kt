@@ -34,7 +34,6 @@ class BerryAdapter(
 ) : RecyclerView.Adapter<BerryAdapter.ViewHolder>() {
     var items = mutableListOf<Berry>()
     var types = mutableListOf<String>()
-    var imageCaches = mutableListOf<Drawable>()
 
     inner class ViewHolder(
         private val binding: BerryItemBinding,
@@ -79,7 +78,6 @@ class BerryAdapter(
                                     target: Target<Drawable>?,
                                     isFirstResource: Boolean
                                 ): Boolean {
-                                    Thread.sleep(500)
                                     return false
                                 }
 
@@ -90,8 +88,6 @@ class BerryAdapter(
                                     dataSource: com.bumptech.glide.load.DataSource?,
                                     isFirstResource: Boolean
                                 ): Boolean {
-                                    resource?.let { imageCaches.add(it) }
-                                    Thread.sleep(500)
                                     return false
                                 }
                             })

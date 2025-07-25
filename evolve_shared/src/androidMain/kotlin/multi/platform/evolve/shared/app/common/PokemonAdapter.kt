@@ -32,7 +32,6 @@ class PokemonAdapter(
 
     var items = mutableListOf<PokemonUrl>()
     var itemsCache = mutableListOf<PokemonUrl>()
-    var imageCaches = mutableListOf<Drawable>()
     var isLastPage = false
     var skeleton = PokemonUrl()
     var fetchData: (() -> Unit)? = null
@@ -98,7 +97,6 @@ class PokemonAdapter(
                                     isFirstResource: Boolean
                                 ): Boolean {
                                     progress.stop()
-                                    Thread.sleep(500)
                                     return false
                                 }
 
@@ -112,7 +110,6 @@ class PokemonAdapter(
                                     progress.stop()
                                     if (item.isChosen == true && enableFilter) setColorFilter(Color.LTGRAY)
                                     else clearColorFilter()
-                                    resource?.let { imageCaches.add(it) }
                                     return false
                                 }
                             })
