@@ -118,6 +118,7 @@ extension DetailNavController: PokemonDetailDelegate {
             self.vm.delete()
         }))
         confirmDelete.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        confirmDelete.view.tintColor = .blue
         self.present(confirmDelete, animated: true, completion: nil)
     }
     

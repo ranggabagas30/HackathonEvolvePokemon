@@ -79,7 +79,7 @@ class CollectionNavController: UIViewController {
         if p == 0 {
             pokemonAdapter.clear()
         }
-        vm.getPokemonsLocal(limit: limit, searchArg: nil)
+        vm.getPokemonsLocal(limit: limit, searchArg: f)
     }
 }
 
